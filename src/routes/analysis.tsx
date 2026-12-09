@@ -1,11 +1,3 @@
-              {riskLabels[r]} ({demoClauses.filter(c => c.risk === r).length})
-            </Button>
-          ))}
-        </div>
-
-        <Accordion type="multiple">
-          {concerns.map(c => (
-            <AccordionItem
               key={c.clause}
               value={c.clause}
               className="concern-card"
