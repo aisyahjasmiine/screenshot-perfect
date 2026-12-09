@@ -15,7 +15,7 @@ function Protection() {
   const [startDate, setStartDate] = useState('');
   const [introDays, setIntroDays] = useState(demoAnalysed ? '30' : '');
   const [price, setPrice] = useState(demoAnalysed ? '9.99' : '');
-  const [noticeDays, setNoticeDays] = useState('0');
+  const [noticeDays, setNoticeDays] = useState('10');
   const [reminderDays, setReminderDays] = useState(3);
   useEffect(() => { setStartDate(new Date().toISOString().slice(0, 10)); }, []);
   const input: ReminderInput = { name, startDate, introductoryDays: Number(introDays), recurringPrice: Number(price), noticeDays: Number(noticeDays), reminderDays, ...(campus ? { billingDays: campusSummary.billingDays } : {}) };
