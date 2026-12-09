@@ -1,96 +1,110 @@
-
-import { createFileRoute, Link } from '@tanstack/react-router';
-import { useState, useRef } from 'react';
-import { AlertTriangle, CircleCheck, ScanText, BellRing, ArrowRight, ExternalLink, Info } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
-import { AppShell, DemoLabel } from '@/features/contracts/app-shell';
-import { useContract } from '@/features/contracts/contract-context';
-import { campusContract, campusSummary, demoClauses, riskLabels, type Risk } from '@/features/contracts/demo';
-
-export const Route = createFileRoute('/analysis')({
-  head: () => ({
-    meta: [
-      { title: 'Contract assessment — TermWise' },
-      { name: 'description', content: 'Explore the clearly labelled CampusPlus demonstration: subscription costs, contractual concerns, and practical consumer actions.' },
-      { property: 'og:title', content: 'Contract assessment — TermWise' },
-      { property: 'og:description', content: 'Understand the cost and concerns in the CampusPlus demonstration contract.' },
-      { property: 'og:type', content: 'website' },
-      { name: 'twitter:card', content: 'summary_large_image' }
-    ]
-  }),
-  component: Analysis
-});
-
-function Analysis() {
-  const { demoAnalysed, setDemoAnalysed, setText } = useContract();
-  const [filter, setFilter] = useState<Risk | 'all'>('all');
-  const summaryRef = useRef<HTMLDialogElement>(null);
-  const spanishSummaryRef = useRef<HTMLDialogElement>(null);
-
-  if (!demoAnalysed) return (
-    <AppShell>
-      <div className="empty-state">
-        <ScanText size={42}/>
-        <h1>Your clearer picture starts here.</h1>
-        <p>Choose the CampusPlus demonstration to explore its predefined assessment, or go back to your contract.</p>
-        <div className="empty-actions">
-          <Button onClick={() => {
-            setText(campusContract);
-            setDemoAnalysed(true);
-          }}>
-            Explore CampusPlus assessment
-            <ArrowRight/>
-          </Button>
-          <Button variant="outline" asChild>
-            <Link to="/">Your contract</Link>
-          </Button>
+              {riskLabels[r]} ({demoClauses.filter(c => c.risk === r).length})
+            </Button>
+          ))}
         </div>
-      </div>
+
+        <Accordion type="multiple">
+          {concerns.map(c => (
+            <AccordionItem
+              key={c.clause}
+              value={c.clause}
+              className="concern-card"
+            >
+              <AccordionTrigger>
+                <span className="concern-title">
+                  {c.risk === 'green' ? (
+                    <CircleCheck
+                      className={`risk-${c.risk}`}
+                      size={20}
+                    />
+                  ) : (
+                    <AlertTriangle
+                      className={`risk-${c.risk}`}
+                      size={20}
+                    />
+                  )}
+
+                  <span>
+                    <span className="concern-name">
+                      {c.title}
+                    </span>
+                    <span className="clause-label">
+                      Clause {c.clause} · {riskLabels[c.risk]}
+                    </span>
+                  </span>
+                </span>
+
+                <span className={`risk-badge risk-${c.risk}`}>
+                  {riskLabels[c.risk]}
+                </span>
+              </AccordionTrigger>
+
+              <AccordionContent>
+                <div className="concern-detail">
+                  <h4>Original wording in the demonstration contract</h4>
+                  <blockquote>{c.wording}</blockquote>
+
+                  <div className="detail-grid">
+                    <div>
+                      <h4>In plain language</h4>
+                      <p>{c.explanation}</p>
+                    </div>
+
+                    <div>
+                      <h4>What it could mean for you</h4>
+                      <p>{c.impact}</p>
+                    </div>
+                  </div>
+
+                  <h4>Recommended action</h4>
+                  <p>{c.action}</p>
+
+                  <h4>Legal context</h4>
+
+                  {'reference' in c && c.reference ? (
+                    <>
+                      <a
+                        className="legal-link"
+                        href={c.reference.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {c.reference.label}
+                        <ExternalLink size={12}/>
+                      </a>
+
+                      <p>
+                        This is relevant legal context, not a conclusion that this term breaches the law.
+                      </p>
+                    </>
+                  ) : (
+                    <p>
+                      No specific legal reference is asserted for this item. Applicable rights depend on the circumstances.
+                    </p>
+                  )}
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </section>
+
+      {/* EXISTING SUBSCRIPTION PROTECTION BUTTON */}
+
+      <section className="analysis-bottom">
+        <div>
+          <h3>Don’t let the next payment surprise you.</h3>
+          <p>Turn these dates into a personal renewal reminder.</p>
+        </div>
+
+        <Button asChild>
+          <Link to="/protection">
+            <BellRing/>
+            Protect my subscription
+            <ArrowRight/>
+          </Link>
+        </Button>
+      </section>
     </AppShell>
   );
-
-  const concerns = demoClauses.filter(
-    c => filter === 'all' || c.risk === filter
-  );
-
-  return (
-    <AppShell>
-      <div className="page-topline">
-        <div className="eyebrow">
-          <ScanText size={13}/> YOUR CONTRACT, IN PLAIN ENGLISH
-        </div>
-        <DemoLabel/>
-      </div>
-
-      <h1 className="page-heading">
-        The small print. <span className="heading-accent">The big picture.</span>
-      </h1>
-
-      <p className="page-description">
-        Your CampusPlus membership, explained. Here’s what to know about the costs, your rights, and the terms worth a closer look.
-      </p>
-
-      <div className="inline-message">
-        <strong>Predefined demonstration — not AI-generated.</strong> The contract wording is illustrative and was written for this example. Risk classifications are informational, not a finding that any term is unlawful.
-      </div>
-
-      {/* SIMPLE SUMMARY BUTTON */}
-
-      <div style={{
-        margin: '24px 0',
-        padding: '20px',
-        background: '#f0f7f5',
-        border: '1px solid #c8ded6',
-        borderRadius: '14px'
-      }}>
-        <h2 style={{
-          fontSize: '20px',
-          fontWeight: 700,
-          color: '#183b35',
-          marginBottom: '8px'
-        }}>
-          Prefer a simpler explanation?
-        </h2>
-
-        <p style={{
+}
