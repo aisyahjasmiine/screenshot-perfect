@@ -26,8 +26,7 @@ function Analysis() {
   const { demoAnalysed, setDemoAnalysed, setText } = useContract();
   const [filter, setFilter] = useState<Risk | 'all'>('all');
   const summaryRef = useRef<HTMLDialogElement>(null);
-  const [language, setLanguage] = useState<'en' | 'es'>('en');
-  const spanish = language === 'es';
+  const spanishSummaryRef = useRef<HTMLDialogElement>(null);
 
   if (!demoAnalysed) return (
     <AppShell>
@@ -93,3 +92,5 @@ function Analysis() {
         }}>
           Prefer a simpler explanation?
         </h2>
+
+        <p style={{
