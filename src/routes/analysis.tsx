@@ -179,9 +179,9 @@ function Analysis() {
             text: 'Check your emails and the provider’s website.'
           },
           {
-            icon: '📅',
-            title: 'Cancel early.',
-            text: 'Cancel before your next payment. Keep proof that you cancelled.'
+  icon: '📅',
+  title: 'Cancel at least 10 working days early.',
+  text: 'Allow time for your cancellation to be processed. Keep proof that you cancelled.'
           }
         ].map((warning) => (
           <div
