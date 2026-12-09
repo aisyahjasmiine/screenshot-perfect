@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep public screens as separate TanStack routes and share the shell and in-memory contract context under `src/features/contracts`; navigation must retain the draft without storing contracts persistently.
+- Keep illustrative assessment data separate from date calculations and presentation; no arbitrary contract may be presented as AI-assessed until a secure server-side analyser is connected.
+- Extract PDF text with a dynamically loaded browser worker; uploaded contracts must not be sent to a server for this prototype.
+- Use UTC date-only arithmetic for subscription reminders; fixed-day billing periods must not be replaced with calendar-month arithmetic.
